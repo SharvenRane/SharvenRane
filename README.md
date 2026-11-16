@@ -1,19 +1,32 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffb347,33:e07b00,66:b34700,100:8b1a00&height=180&section=header&text=Sharven%20Rane&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=Medical%20Imaging%20AI%20%7C%20Computer%20Vision%20%7C%20MLOps&descAlignY=52&descSize=16"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:ffb347,33:e07b00,66:b34700,100:8b1a00&height=180&section=header&text=Sharven%20Rane&fontSize=42&fontColor=fff&animation=twinkling&fontAlignY=32&desc=ML%20Engineer%20%7C%20GPU%20Inference%20%7C%20Model%20Compilers%20%7C%20Computer%20Vision&descAlignY=52&descSize=16"/>
 </div>
 
 <br/>
 
-I build computer vision and deep learning systems and take them from research into production. I am a Data Scientist at **Vetology** in Chicago, where I have shipped 200+ models across classification, detection, and segmentation, trained on A100s over 250,000+ radiographs, and processed more than 12 million images in production.
-
-My focus is medical imaging, self supervised learning, and the model validation and governance that regulated, clinical use demands. I care about the whole path: pretraining and architecture, then validation, monitoring, and efficient inference once a model ships.
+I am an ML engineer working on GPU inference, model compilers and production computer vision. At **Vetology** I have deployed 1,000+ production models trained on 8M+ X-rays and processed more than 12 million images, cutting inference latency by 30%. On the side I build TensorRT engines in C++ with custom CUDA kernels, and I find and fix correctness bugs in the compilers and converters that ML models run through.
 
 ```yaml
 currently  : Data Scientist @ Vetology, Chicago
-focus      : medical imaging AI, model validation and governance, MLOps
+focus      : GPU inference, model compilers and converters, computer vision
+also       : medical imaging, model validation
 background : MS Data Science, Stevens Institute of Technology
-interests  : self supervised pretraining, regulated AI, efficient inference
 ```
+
+<br/>
+
+## Open source contributions
+
+Bugs I found with differential testing (thousands of generated models compared before and after conversion or compilation), then fixed with tests.
+
+| Project | Contribution | Status |
+|---|---|---|
+| NVIDIA TensorRT (ONNX GraphSurgeon) | [#4940](https://github.com/NVIDIA/TensorRT/pull/4940): constant folding produced invalid models when a tensor fed several Casts | under review |
+| NVIDIA TensorRT (ONNX GraphSurgeon) | [#4942](https://github.com/NVIDIA/TensorRT/pull/4942): constant folding silently changed results (10 x 2.5 became 20) and broke comparisons; [issue #4941](https://github.com/NVIDIA/TensorRT/issues/4941) | under review |
+| PyTorch torchvision | [#9758](https://github.com/pytorch/vision/pull/9758): Python `roi_align` disagreed with the C++/CUDA kernels for boxes outside the feature map | under review |
+| Google LiteRT Torch | [#1467](https://github.com/google-ai-edge/litert-torch/pull/1467), [#1468](https://github.com/google-ai-edge/litert-torch/pull/1468), [#1469](https://github.com/google-ai-edge/litert-torch/pull/1469): the NHWC layout pass sorted, repeated and indexed the wrong axes after a conv | under review |
+| Apple coremltools | [#2928](https://github.com/apple/coremltools/pull/2928): constant folding turned `-inf` attention masks into NaN | under review |
+| Project MONAI | [MONAILabel #1912](https://github.com/Project-MONAI/MONAILabel/pull/1912): made numpymaxflow optional on Python 3.13+ | merged |
 
 <br/>
 
@@ -85,15 +98,15 @@ interests  : self supervised pretraining, regulated AI, efficient inference
 </td>
 <td width="50%">
 
-**From scratch and generative**
+**GPU inference and deployment**
 
-[transformer-from-scratch](https://github.com/SharvenRane/transformer-from-scratch): multi head attention and a Transformer encoder built from scratch
+[tensorrt-optimization](https://github.com/SharvenRane/tensorrt-optimization): TensorRT FP16 and INT8 benchmarks, a C++ TensorRT pipeline with custom CUDA preprocessing kernels, and Nsight profiles
 
-[diffusion-model-from-scratch](https://github.com/SharvenRane/diffusion-model-from-scratch): a DDPM with the forward process, a small UNet, and sampling
+[deepstream-video-analytics](https://github.com/SharvenRane/deepstream-video-analytics): DeepStream 9.1 multi stream detection and tracking, 1 to 16 streams at FP32, FP16 and INT8
 
-[autograd-engine](https://github.com/SharvenRane/autograd-engine): a reverse mode automatic differentiation engine
+[kidney-tumor-ct-segmentation](https://github.com/SharvenRane/kidney-tumor-ct-segmentation): MONAI 3D CT segmentation with TensorRT FP16 deployment evaluated at the validated Dice
 
-[yolo-benchmark](https://github.com/SharvenRane/yolo-benchmark): IoU, non maximum suppression, and mAP implemented from scratch
+[onnx-deployment](https://github.com/SharvenRane/onnx-deployment): ONNX export with parity checks, served on Kubernetes and measured under load
 
 </td>
 </tr>
@@ -168,9 +181,10 @@ interests  : self supervised pretraining, regulated AI, efficient inference
 </details>
 
 <details>
-<summary>Fundamentals</summary>
+<summary>Fundamentals and from scratch</summary>
 <br/>
 
+[transformer-from-scratch](https://github.com/SharvenRane/transformer-from-scratch) · [diffusion-model-from-scratch](https://github.com/SharvenRane/diffusion-model-from-scratch) · [autograd-engine](https://github.com/SharvenRane/autograd-engine) · [yolo-benchmark](https://github.com/SharvenRane/yolo-benchmark) · 
 [vision-transformer-from-scratch](https://github.com/SharvenRane/vision-transformer-from-scratch) · [backpropagation-from-scratch](https://github.com/SharvenRane/backpropagation-from-scratch) · [positional-encoding-variants](https://github.com/SharvenRane/positional-encoding-variants) · [loss-functions-explained](https://github.com/SharvenRane/loss-functions-explained) · [paper-implementations](https://github.com/SharvenRane/paper-implementations)
 
 </details>
