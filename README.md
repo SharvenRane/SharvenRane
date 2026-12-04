@@ -4,7 +4,9 @@
 
 <br/>
 
-I am an ML engineer working on GPU inference, model compilers and production computer vision. At **Vetology** I have deployed 1,000+ production models trained on 8M+ X-rays and processed more than 12 million images, cutting inference latency by 30%. On the side I build TensorRT engines in C++ with custom CUDA kernels, and I find and fix correctness bugs in the compilers and converters that ML models run through.
+I am an ML engineer working on GPU inference, model compilers and production computer vision. At **Vetology** I have deployed 1,000+ production models trained on 8M+ X-rays and processed more than 12 million images, cutting inference latency by 30%. On the side I build TensorRT engines in C++ with custom CUDA kernels, I find and fix correctness bugs in the compilers and converters that ML models run through, and I build **[Truestar](https://github.com/SharvenRane/truestar)**, my own ML framework.
+
+Website and papers: **[sharvenrane.com](https://sharvenrane.com)**
 
 ```yaml
 currently  : Data Scientist @ Vetology, Chicago
@@ -15,17 +17,27 @@ background : MS Data Science, Stevens Institute of Technology
 
 <br/>
 
+## Truestar
+
+**[Truestar](https://github.com/SharvenRane/truestar)**: the same answer on every chip. An ML framework with its own front end and typed IR, autodiff, a kernel compiler with GPU kernels in Triton, training, multi GPU parallelism, serving and export to phones and laptops. Every compiled program, training steps included, is checked against float64 on its first call. Apache 2.0, `pip install truestar`.
+
+<br/>
+
 ## Open source contributions
 
-Bugs I found with differential testing (thousands of generated models compared before and after conversion or compilation), then fixed with tests.
+Bugs I found with differential testing (thousands of generated models compared before and after conversion or compilation), then fixed with tests. 22 pull requests to 10 projects, 4 merged.
 
 | Project | Contribution | Status |
 |---|---|---|
-| NVIDIA TensorRT (ONNX GraphSurgeon) | [#4940](https://github.com/NVIDIA/TensorRT/pull/4940): constant folding produced invalid models when a tensor fed several Casts | under review |
+| Triton for Windows | [#70](https://github.com/triton-lang/triton-windows/pull/70): `TRITON_PTXAS_PATH` was ignored on Windows | merged |
+| Triton for Windows | [#71](https://github.com/triton-lang/triton-windows/pull/71): bundle ptxas-blackwell so `enable_fp_fusion=False` holds on RTX 50 series GPUs | merged |
+| NVIDIA TensorRT (ONNX GraphSurgeon) | [#4940](https://github.com/NVIDIA/TensorRT/pull/4940): constant folding produced invalid models when a tensor fed several Casts | merged |
 | NVIDIA TensorRT (ONNX GraphSurgeon) | [#4942](https://github.com/NVIDIA/TensorRT/pull/4942): constant folding silently changed results (10 x 2.5 became 20) and broke comparisons; [issue #4941](https://github.com/NVIDIA/TensorRT/issues/4941) | under review |
 | PyTorch torchvision | [#9758](https://github.com/pytorch/vision/pull/9758): Python `roi_align` disagreed with the C++/CUDA kernels for boxes outside the feature map | under review |
 | Google LiteRT Torch | [#1467](https://github.com/google-ai-edge/litert-torch/pull/1467), [#1468](https://github.com/google-ai-edge/litert-torch/pull/1468), [#1469](https://github.com/google-ai-edge/litert-torch/pull/1469): the NHWC layout pass sorted, repeated and indexed the wrong axes after a conv | under review |
+| Google LiteRT Torch | [#1532](https://github.com/google-ai-edge/litert-torch/pull/1532), [#1533](https://github.com/google-ai-edge/litert-torch/pull/1533), [#1534](https://github.com/google-ai-edge/litert-torch/pull/1534): resize, transposed conv padding and max pool indices that differed from PyTorch | under review |
 | Apple coremltools | [#2928](https://github.com/apple/coremltools/pull/2928): constant folding turned `-inf` attention masks into NaN | under review |
+| Apple coremltools | [#2936](https://github.com/apple/coremltools/pull/2936): `zeros_like` on a dynamic shape lowered as x minus x, which is NaN for inf input | under review |
 | Project MONAI | [MONAILabel #1912](https://github.com/Project-MONAI/MONAILabel/pull/1912): made numpymaxflow optional on Python 3.13+ | merged |
 
 <br/>
