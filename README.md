@@ -4,12 +4,13 @@
 
 <br/>
 
-I am an ML engineer working on GPU inference, model compilers and production computer vision. At **Vetology** I have deployed 1,000+ production models trained on 8M+ X-rays and processed more than 12 million images, cutting inference latency by 30%. On the side I build TensorRT engines in C++ with custom CUDA kernels, I find and fix correctness bugs in the compilers and converters that ML models run through, and I build **[Truestar](https://github.com/SharvenRane/truestar)**, my own ML framework.
+I am a Data Scientist at **The Home Depot** in Atlanta, working on supply chain simulation and fulfillment, and an ML engineer focused on GPU inference, model compilers and production computer vision. Before that, at **Vetology**, I deployed 1,000+ production models trained on 8M+ X-rays and processed more than 12 million images, cutting inference latency by 30%. On the side I build TensorRT engines in C++ with custom CUDA kernels, I find and fix correctness bugs in the compilers and converters that ML models run through, and I build **[Truestar](https://github.com/SharvenRane/truestar)**, my own ML framework.
 
 Website and papers: **[sharvenrane.com](https://sharvenrane.com)**
 
 ```yaml
-currently  : Data Scientist @ Vetology, Chicago
+currently  : Data Scientist @ The Home Depot, Atlanta
+previously : Data Scientist @ Vetology, Chicago
 focus      : GPU inference, model compilers and converters, computer vision
 also       : medical imaging, model validation
 background : MS Data Science, Stevens Institute of Technology
