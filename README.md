@@ -26,7 +26,7 @@ background : MS Data Science, Stevens Institute of Technology
 
 ## Open source contributions
 
-Bugs I found with differential testing (thousands of generated models compared before and after conversion or compilation), then fixed with tests. 22 pull requests to 10 projects, 4 merged.
+Bugs I found with differential testing (thousands of generated models compared before and after conversion or compilation), then fixed with tests. 22 pull requests to 10 projects, 5 merged.
 
 | Project | Contribution | Status |
 |---|---|---|
@@ -34,6 +34,7 @@ Bugs I found with differential testing (thousands of generated models compared b
 | Triton for Windows | [#71](https://github.com/triton-lang/triton-windows/pull/71): bundle ptxas-blackwell so `enable_fp_fusion=False` holds on RTX 50 series GPUs | merged |
 | NVIDIA TensorRT (ONNX GraphSurgeon) | [#4940](https://github.com/NVIDIA/TensorRT/pull/4940): constant folding produced invalid models when a tensor fed several Casts | merged |
 | NVIDIA TensorRT (ONNX GraphSurgeon) | [#4942](https://github.com/NVIDIA/TensorRT/pull/4942): constant folding silently changed results (10 x 2.5 became 20) and broke comparisons; [issue #4941](https://github.com/NVIDIA/TensorRT/issues/4941) | under review |
+| PyTorch Torch-TensorRT | [#5047](https://github.com/pytorch/TensorRT/pull/5047): convert `aten._grouped_mm` when the group offsets are a constant | merged |
 | PyTorch torchvision | [#9758](https://github.com/pytorch/vision/pull/9758): Python `roi_align` disagreed with the C++/CUDA kernels for boxes outside the feature map | under review |
 | Google LiteRT Torch | [#1467](https://github.com/google-ai-edge/litert-torch/pull/1467), [#1468](https://github.com/google-ai-edge/litert-torch/pull/1468), [#1469](https://github.com/google-ai-edge/litert-torch/pull/1469): the NHWC layout pass sorted, repeated and indexed the wrong axes after a conv | under review |
 | Google LiteRT Torch | [#1532](https://github.com/google-ai-edge/litert-torch/pull/1532), [#1533](https://github.com/google-ai-edge/litert-torch/pull/1533), [#1534](https://github.com/google-ai-edge/litert-torch/pull/1534): resize, transposed conv padding and max pool indices that differed from PyTorch | under review |
